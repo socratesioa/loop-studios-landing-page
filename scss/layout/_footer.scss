@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+@use '../base/typography' as typo;
+
+footer {
+    background-color: $clr-body-dark;
+}
+
+.footer-container {
+    padding: 56px;
+    display: grid;
+    justify-items: center;
+    @include respond(medium, min) {
+        padding: 43.5px 80px;
+        justify-items: unset;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas: "logo social"
+        "nav copyright";
+        row-gap: 24px;
+        align-items: center;
+    }
+    @include respond(large, min) {
+        padding: 45px 32px 32px 32px;
+        max-width: 1184px;
+        margin: 0 auto;
+    }
+}
+
+.copyright {
+    text-align: center;
+    color: hsla(0, 0%, 100%, 0.5);
+    margin-top: 16px;
+    @include respond(medium, min) {
+        margin-top: 0;
+        text-align: right;
+        grid-area: copyright;
+    }
+}
+
+.social-nav {
+    @include respond(medium, min) {
+        grid-area: social;
+        justify-self: end;
+    }
+}
+
+.footer-nav {
+    @include respond(medium, min) {
+        grid-area: nav;
+        justify-self: start;
+    }
+}
+
+.footer-logo {
+    @include respond(medium, min) {
+        grid-area: logo;
+    }
+}

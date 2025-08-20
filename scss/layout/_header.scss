@@ -1,0 +1,80 @@
+@use '../abstracts' as *;
+
+header {
+    background-image: url("../images/mobile/image-hero.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 650px;
+    margin-bottom: 96px;
+    position: relative;
+    @include respond(small, min) {
+        background-image: url("../images/desktop/image-hero.jpg");
+        background-position: center;
+    }
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: hsla(0, 0%, 0%, 0.4);
+    z-index: 0;
+}
+
+.hero-wrapper {
+    padding: 0 24px;
+    @include respond(small, min) {
+        padding: 0 80px;
+    }
+    @include respond(large, min) {
+        padding: 0 32px;
+        max-width: 1172px;
+        margin: 0 auto;
+    }
+}
+
+.top-bar {
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    @include respond(small, min) {
+        padding-top: 64px;
+    }
+}
+
+.hero-text {
+    width: calc(100% - 48px);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid $clr-body-light;
+    padding: 18px 24px;
+    z-index: 1;
+    pointer-events: none;
+    @include respond(small, min) {
+        width: calc(100% - 160px);
+        padding: 40px;
+    }
+    @include respond(large, min) {
+        width: 650px;
+        left: 0;
+        top: 0;
+        transform: unset;
+        position: relative;
+        margin-top: 127px;
+    }
+}
+
+.mobile-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    @include respond(xl, min) {
+        display: none;
+    }
+}
+

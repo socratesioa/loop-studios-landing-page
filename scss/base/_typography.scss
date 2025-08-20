@@ -1,0 +1,93 @@
+@use '../abstracts' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+$font-body: "Alata", sans-serif;
+$font-heading: "Josefin Sans", sans-serif;
+
+$text-preset-1: (
+    family: $font-heading,
+    size: 72px,
+    lineHeight: 1,
+    letterSpacing: 0,
+    weight: 300,
+);
+
+$text-preset-2: (
+    family: $font-heading,
+    size: 48px,
+    lineHeight: 1,
+    letterSpacing: 0,
+    weight: 300,
+);
+
+$text-preset-3: (
+    family: $font-heading,
+    size: 40px,
+    lineHeight: 1,
+    letterSpacing: 0,
+    weight: 300,
+);
+
+$text-preset-4: (
+    family: $font-heading,
+    size: 32px,
+    lineHeight: 1,
+    letterSpacing: 0,
+    weight: 300,
+);
+
+$text-preset-5: (
+    family: $font-heading,
+    size: 24px,
+    lineHeight: 1,
+    letterSpacing: 0,
+    weight: 300,
+);
+
+$text-preset-6: (
+    family: $font-body,
+    size: 15px,
+    lineHeight: 1.65,
+    letterSpacing: 0,
+    weight: 400,
+);
+
+$text-preset-7: (
+    family: $font-body,
+    size: 14px,
+    lineHeight: 1,
+    letterSpacing: 5px,
+    weight: 400,
+);
+
+h1 {
+    @include text-preset($text-preset-3);
+    color: $clr-body-light;
+    text-transform: uppercase;
+    @include respond(medium, min) {
+        @include text-preset($text-preset-1);
+    }
+}
+
+h2 {
+    @include text-preset($text-preset-4);
+    color: $clr-body-dark;
+    text-transform: uppercase;
+    @include respond(small, min) {
+        @include text-preset($text-preset-2);
+    } 
+}
+
+h3 {
+    @include text-preset($text-preset-5);
+    color: $clr-body-light;
+    text-transform: uppercase;
+    @include respond(large, min) {
+        @include text-preset($text-preset-4);
+    }
+}
+
+body {
+    @include text-preset($text-preset-6);
+}

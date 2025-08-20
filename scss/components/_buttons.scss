@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+@use '../base/typography' as typo;
+
+#menu-toggle-open,
+#menu-toggle-close {
+    display: flex;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    @include respond(small, min) {
+        width: 32px;
+        height: 21.33px;
+    }
+    @include respond(xl, min) {
+        display: none;
+    }
+}
+
+.primary-btn {
+    width: 157px;
+    height: 40px;
+    border: 1px solid $clr-body-dark;
+    color: $clr-body-dark;
+    @include text-preset(typo.$text-preset-7);
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s ease;
+    @include respond(large, min) {
+        grid-area: button;
+        justify-self: end;
+    }
+}
+
+.primary-btn:hover {
+    background-color: $clr-body-dark;
+    color: $clr-body-light;
+}

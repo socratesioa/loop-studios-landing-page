@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+.logo {
+    display: block;
+    width: 144px;
+    height: 24px;
+    @include respond(small, min) {
+        width: 192px;
+        height: 32px;
+    }
+}
+
+.footer-logo {
+    display: block;
+    width: 144px;
+    height: 24px;
+}
+
+.leader-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    @include respond(small, min) {
+        height: 284px;
+        object-position: top;
+        object-fit: cover;
+    }
+    @include respond(large, min) {
+        height: 500px;
+        max-width: 731px;
+    }
+}
+
+.creation-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    @include respond(small, min) {
+        aspect-ratio: 608 / 120;
+        object-fit: cover;
+        object-position: top;
+    }
+    @include respond(large, min) {
+        aspect-ratio: 256 / 450;
+    }
+}
